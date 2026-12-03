@@ -48,8 +48,16 @@ The `foundry-*` dependencies install from their public GitHub release wheels, wh
 Running the local stack additionally needs Docker with Compose and the
 [Temporal CLI](https://docs.temporal.io/cli):
 
+Start the Temporal dev server in its own terminal. It runs in the foreground until you
+stop it with Ctrl+C:
+
 ```bash
 just temporal       # Temporal dev server
+```
+
+Then, from a second terminal:
+
+```bash
 just start          # worker + mock agent
 just logs           # follow worker output
 just reset          # stop everything, re-run setup
