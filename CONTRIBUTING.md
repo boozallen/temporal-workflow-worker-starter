@@ -37,8 +37,7 @@ This is a Python project managed with [uv](https://docs.astral.sh/uv/) and
 picks satisfies that.
 
 ```bash
-cp env.template .env
-just setup          # uv sync --group dev --group test, then uv lock
+just setup          # install dependencies, create .env if missing, uv lock
 just check          # verify the setup
 ```
 
@@ -48,8 +47,16 @@ The `foundry-*` dependencies install from their public GitHub release wheels, wh
 Running the local stack additionally needs Docker with Compose and the
 [Temporal CLI](https://docs.temporal.io/cli):
 
+Start the Temporal dev server in its own terminal. It runs in the foreground until you
+stop it with Ctrl+C:
+
 ```bash
 just temporal       # Temporal dev server
+```
+
+Then, from a second terminal:
+
+```bash
 just start          # worker + mock agent
 just logs           # follow worker output
 just reset          # stop everything, re-run setup
@@ -99,7 +106,7 @@ Run `just check` locally before opening a PR — nothing else will run it for yo
   clone can run it directly.
 - Markers are retained only for cross-cutting traits a directory cannot express — `slow`,
   `network`, `docker`, `temporal`, and similar. `--strict-markers` is on, so a new marker
-  has to be registered before use; run `pytest --markers` to see the current set.
+  has to be registered before use; run `uv run pytest --markers` to see the current set.
 - `just lint` runs ruff plus the narrow bandit command-injection sink set
   (`B602,B603,B605,B607`), so the local gate exercises the same sinks a security review
   will look at.
@@ -113,8 +120,6 @@ These conventions are shared across the sibling repos
 (`temporal-workflow-api-starter`, `strands-base-agent`), so a recipe body reads the same
 regardless of which repo you're in:
 
-- Every recipe invokes its tool as plain `uv run <tool> ...`, with no `--group` flag and no
-  `python -m` wrapper
 - `just clean` removes `build/`, `dist/`, `htmlcov/`, `*.egg-info/`, `.pytest_cache/`,
   `.ruff_cache/`, `.coverage`, `__pycache__/`, and `*.pyc`, then prints
   `Cleaned build artifacts`. It skips `.venv/` so a clean does not invalidate the
@@ -163,14 +168,13 @@ regardless of which repo you're in:
 - Keep template code generic — placeholder names like `MyWorkflow` and `my_activity` are
   deliberate, and a change that hardcodes one domain's logic makes the template worse for
   everyone else
-- Ensure all checks pass before requesting review
+- Ensure `just check` passes before requesting review
 
 ## Submitting a Pull Request
 
 1. Open a pull request from your fork's branch to `upstream/develop`
 2. Fill out the PR template checklist
-3. Wait for CI checks to pass
-4. A maintainer will review your PR — only designated maintainers have merge rights
+3. A maintainer will review your PR — only designated maintainers have merge rights
 
 ### What to Expect
 
@@ -181,15 +185,12 @@ regardless of which repo you're in:
 
 ## Review and Merge Process
 
-This project uses a maintainer-controlled merge model:
+This project uses a maintainer-controlled merge model. The ruleset on `develop` enforces
+the following:
 
-- Only designated maintainers (defined in [`.github/CODEOWNERS`](.github/CODEOWNERS))
-  can merge pull requests
-- At least two approving reviews are required
-- At least one CODEOWNERS review is required
-- All CI checks must pass before merge
+- At least one approving review is required
 - Stale approvals are dismissed when new commits are pushed
-- No bypass is allowed — maintainers follow the same review process
+- Force pushes and branch deletion are blocked
 
 ## Reporting Security Issues
 
@@ -199,8 +200,8 @@ See [SECURITY.md](SECURITY.md) for instructions on reporting vulnerabilities pri
 
 ## Questions
 
-Open an issue or start a discussion for help with contributions or with adapting the
-template to your use case.
+Open an issue for help with contributions or with adapting the template to your use
+case.
 
 ## License
 
