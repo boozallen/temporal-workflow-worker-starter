@@ -3,15 +3,15 @@
 """
 3-Step Template Workflow Worker - Reference Implementation
 
-Production-ready Temporal worker demonstrating foundry-temporal integration
+Temporal worker demonstrating foundry-temporal integration
 patterns with a 3-step workflow template.
 
 Features:
-- foundry-temporal worker bootstrap with observability
-- MyWorkflow registration and execution (3-step: my_activity, mock strands agent, approval)
-- Production retry policies and error handling
-- Health check endpoints for Kubernetes deployment
-- Comprehensive structured logging
+- foundry-temporal worker bootstrap
+- Log level set from LOG_LEVEL
+- MyWorkflow (3-step: my_activity, Strands agent call, approval) and its activities
+  registered from config/workflows.yaml and config/activities.yaml by default
+- run_worker logs startup and run errors with a traceback and exits with code 1
 
 This worker implements a template architecture for 3-step workflows.
 """
@@ -25,8 +25,6 @@ from typing import Any, cast
 
 import yaml
 from foundry_temporal.logging import setup_structured_logging
-
-# Production imports - foundry packages
 from foundry_temporal.worker import (
     WorkerConfig,
     create_temporal_client,
@@ -156,7 +154,6 @@ async def start_temporal_worker(
     # Get application configuration
     app_config = get_config()
 
-    # Setup foundry structured logging
     setup_structured_logging(log_level=app_config.log_level)
     logger.info("Starting temporal worker with provided configurations")
 

@@ -1,6 +1,6 @@
 # Temporal Workflow Worker Starter
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
 ![Python](https://img.shields.io/badge/python-3.15-blue)
 ![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)
 
@@ -126,8 +126,9 @@ adds `docker compose down -v --remove-orphans`, scoped to this project's own com
   `config/*.yaml` rather than hardcoded in the worker
 - **Docker development stack** — worker container plus a mock Strands agent service
 - **Both test tiers** — unit and integration, split by directory
-- **Production-ready patterns** — structured logging, retry policies, error handling,
-  graceful shutdown, and a multi-stage image with a non-root runtime user
+- **Patterns to adapt for production** — a configurable log level, a retry policy on the
+  agent call, retryable and non-retryable error classification in `my_activity`, and a
+  multi-stage image with a non-root runtime user
 
 The template does **not** ship CI workflows. Add your own for your fork — see the
 [Deployment Guide](docs/foundry/operations/deployment.md) for an example pipeline.
@@ -289,7 +290,7 @@ plaintext.
 | Document | Description |
 |----------|-------------|
 | [Overview](docs/foundry/index.md) | What ships in the template and where to go next |
-| [Getting Started](docs/foundry/getting-started/getting-started.md) | Setup and first workflow |
+| [Getting Started](docs/foundry/getting-started/setup.md) | Setup and first workflow |
 | [End-to-End: Getting Started](docs/foundry/guides/end-to-end-how-to-getting-started.md) | Full stack setup from scratch |
 | [End-to-End: Next Steps](docs/foundry/guides/end-to-end-how-to-next-steps.md) | Swap the mock agent for a real Strands agent |
 | [End-to-End: Advanced](docs/foundry/guides/end-to-end-how-to-advanced.md) | Loop-based workflows with HIL feedback cycles |

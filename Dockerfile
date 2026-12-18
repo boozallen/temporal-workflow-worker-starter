@@ -88,7 +88,7 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
 LABEL \
     org.opencontainers.image.title="Workflow Worker Template" \
     org.opencontainers.image.description="Template for Temporal workflow workers with foundry integration" \
-    org.opencontainers.image.version="1.0.0" \
+    org.opencontainers.image.version="1.0.1" \
     maintainer="Baseline Team" \
     worker.type="template-workflow-worker"
 
