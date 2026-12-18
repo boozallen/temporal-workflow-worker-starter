@@ -37,8 +37,7 @@ This is a Python project managed with [uv](https://docs.astral.sh/uv/) and
 picks satisfies that.
 
 ```bash
-cp env.template .env
-just setup          # uv sync --group dev --group test, then uv lock
+just setup          # install dependencies, create .env if missing, uv lock
 just check          # verify the setup
 ```
 
@@ -48,8 +47,16 @@ The `foundry-*` dependencies install from their public GitHub release wheels, wh
 Running the local stack additionally needs Docker with Compose and the
 [Temporal CLI](https://docs.temporal.io/cli):
 
+Start the Temporal dev server in its own terminal. It runs in the foreground until you
+stop it with Ctrl+C:
+
 ```bash
 just temporal       # Temporal dev server
+```
+
+Then, from a second terminal:
+
+```bash
 just start          # worker + mock agent
 just logs           # follow worker output
 just reset          # stop everything, re-run setup
@@ -99,7 +106,7 @@ Run `just check` locally before opening a PR — nothing else will run it for yo
   clone can run it directly.
 - Markers are retained only for cross-cutting traits a directory cannot express — `slow`,
   `network`, `docker`, `temporal`, and similar. `--strict-markers` is on, so a new marker
-  has to be registered before use; run `pytest --markers` to see the current set.
+  has to be registered before use; run `uv run pytest --markers` to see the current set.
 - `just lint` runs ruff plus the narrow bandit command-injection sink set
   (`B602,B603,B605,B607`), so the local gate exercises the same sinks a security review
   will look at.
@@ -113,8 +120,8 @@ These conventions are shared across the sibling repos
 (`temporal-workflow-api-starter`, `strands-base-agent`), so a recipe body reads the same
 regardless of which repo you're in:
 
-- Every recipe invokes its tool as plain `uv run <tool> ...`, with no `--group` flag and no
-  `python -m` wrapper
+- Every recipe invokes its tool as plain `uv run <tool> ...`, with no `--group` flag; `just dev`
+  is the one that runs a module, `uv run ... python -m src.worker`
 - `just clean` removes `build/`, `dist/`, `htmlcov/`, `*.egg-info/`, `.pytest_cache/`,
   `.ruff_cache/`, `.coverage`, `__pycache__/`, and `*.pyc`, then prints
   `Cleaned build artifacts`. It skips `.venv/` so a clean does not invalidate the
@@ -195,8 +202,8 @@ See [SECURITY.md](SECURITY.md) for instructions on reporting vulnerabilities pri
 
 ## Questions
 
-Open an issue or start a discussion for help with contributions or with adapting the
-template to your use case.
+Open an issue for help with contributions or with adapting the template to your use
+case.
 
 ## License
 

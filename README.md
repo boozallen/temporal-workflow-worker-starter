@@ -29,7 +29,7 @@ Fork the repository first — customizing it is the intended workflow — then c
 git clone https://github.com/<your-username>/temporal-workflow-worker-starter.git my-workflow-worker
 cd my-workflow-worker
 cp env.template .env
-just setup          # uv sync --group dev --group test, then uv lock
+just setup          # install dependencies, create .env if missing, uv lock
 ```
 
 The `foundry-*` dependencies install from their public GitHub release wheels
