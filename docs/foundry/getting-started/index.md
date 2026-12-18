@@ -6,7 +6,7 @@ sidebar_position: 2
 
 Prerequisites, first run, and a tour of how the worker is put together.
 
-- **[Getting Started](./getting-started.md)** — set up the template, start the dev stack,
+- **[Getting Started](./setup.md)** — set up the template, start the dev stack,
   and trigger your first workflow execution
 
 If you want the full multi-service picture — Temporal Server, worker, API, and agent

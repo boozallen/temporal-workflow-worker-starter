@@ -3,7 +3,7 @@
 ## Supported Versions
 
 This repository is a fork-and-customize template rather than a released library. Only the
-latest release on the default branch receives security updates. Once you fork it, your
+latest release receives security updates. Once you fork it, your
 fork is yours to maintain — security fixes made here do not propagate to existing forks,
 so track this repository if you want to pick them up.
 
@@ -47,11 +47,12 @@ We will work with you to understand the issue and coordinate disclosure.
 
 ## Vulnerabilities in Dependencies
 
-This template composes the
-[`temporal-packages`](https://github.com/boozallen/temporal-packages) libraries. Report
-vulnerabilities in those packages on that repository so the fix lands where the code
-lives. If you are unsure which repository owns the issue, report it here and we will
-route it.
+This template depends on `foundry-temporal` and `foundry-temporal-agents` from
+[`temporal-packages`](https://github.com/boozallen/temporal-packages)
+and `foundry-agent-core` from
+[`foundry-agent-packages`](https://github.com/boozallen/foundry-agent-packages).
+Report vulnerabilities in these libraries to their owning repository. If you are
+unsure which repository owns the issue, report it here and we will route it.
 
 ## Preferred Languages
 

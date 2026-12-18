@@ -120,6 +120,8 @@ These conventions are shared across the sibling repos
 (`temporal-workflow-api-starter`, `strands-base-agent`), so a recipe body reads the same
 regardless of which repo you're in:
 
+- Every recipe invokes its tool as plain `uv run <tool> ...`, with no `--group` flag; `just dev`
+  is the one that runs a module, `uv run ... python -m src.worker`
 - `just clean` removes `build/`, `dist/`, `htmlcov/`, `*.egg-info/`, `.pytest_cache/`,
   `.ruff_cache/`, `.coverage`, `__pycache__/`, and `*.pyc`, then prints
   `Cleaned build artifacts`. It skips `.venv/` so a clean does not invalidate the
