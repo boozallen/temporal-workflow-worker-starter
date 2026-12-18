@@ -396,11 +396,11 @@ wheels = [
 
 [[package]]
 name = "filelock"
-version = "4.2.4"
+version = "4.5.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz", hash = "sha256:c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d", size = 652444, upload-time = "2026-10-19T01:57:51.001Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/62/2b/b397e0df0d9245c76d36a1cf494542bf4740cdfef8ffa9740cf7021e296d/filelock-4.5.1.tar.gz", hash = "sha256:12898bdcbcf55f9e8aaca891edb9d8005cec14e6526e5f8e76d35046e168d405", size = 766204, upload-time = "2026-12-11T17:50:56.656Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl", hash = "sha256:301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e", size = 162475, upload-time = "2026-10-19T01:57:49.419Z" },
+    { url = "https://files.pythonhosted.org/packages/44/5d/bbfbb4081910aea682908901ccceb34158e6bc97f575c75e9841b4037946/filelock-4.5.1-py3-none-any.whl", hash = "sha256:45cc800b5371a30a688357e39462584ea36dfacc1409aa6e9fc384de395922aa", size = 249241, upload-time = "2026-12-11T17:50:54.995Z" },
 ]
 
 [[package]]
@@ -423,8 +423,8 @@ requires-dist = [
 
 [[package]]
 name = "foundry-temporal"
-version = "4.0.0"
-source = { url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal/v4.0.0/foundry_temporal-4.0.0-py3-none-any.whl" }
+version = "4.0.1"
+source = { url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal/v4.0.1/foundry_temporal-4.0.1-py3-none-any.whl" }
 dependencies = [
     { name = "aiohttp" },
     { name = "boto3" },
@@ -439,7 +439,7 @@ dependencies = [
     { name = "temporalio" },
 ]
 wheels = [
-    { url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal/v4.0.0/foundry_temporal-4.0.0-py3-none-any.whl", hash = "sha256:ab41fdf8d8ac4ed44514d0bdf4acdff5fd63feb581e99b9c9090f4384d0268c5" },
+    { url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal/v4.0.1/foundry_temporal-4.0.1-py3-none-any.whl", hash = "sha256:6654117973f6f38fc2a0a8d104c95eef1ba7c23bc75e784faf36bf354526be21" },
 ]
 
 [package.metadata]
@@ -459,8 +459,8 @@ requires-dist = [
 
 [[package]]
 name = "foundry-temporal-agents"
-version = "0.4.0"
-source = { url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal-agents/v0.4.0/foundry_temporal_agents-0.4.0-py3-none-any.whl" }
+version = "0.4.1"
+source = { url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal-agents/v0.4.1/foundry_temporal_agents-0.4.1-py3-none-any.whl" }
 dependencies = [
     { name = "aiohttp" },
     { name = "foundry-temporal" },
@@ -468,7 +468,7 @@ dependencies = [
     { name = "temporalio" },
 ]
 wheels = [
-    { url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal-agents/v0.4.0/foundry_temporal_agents-0.4.0-py3-none-any.whl", hash = "sha256:0554e0a8f3f8e91401445ee71bbea6f8c8cf3a9db0181c10c512b7843dea52be" },
+    { url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal-agents/v0.4.1/foundry_temporal_agents-0.4.1-py3-none-any.whl", hash = "sha256:6188600487e262638ce45189d1712220613652f26261de320e27e078daa6ad0a" },
 ]
 
 [package.metadata]
@@ -1523,7 +1523,7 @@ wheels = [
 
 [[package]]
 name = "temporal-workflow-worker-starter"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
@@ -1577,9 +1577,9 @@ test = [
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.14.4" },
     { name = "foundry-agent-core", url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-agent-core/v1.4.0/foundry_agent_core-1.4.0-py3-none-any.whl" },
-    { name = "foundry-temporal", url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal/v4.0.0/foundry_temporal-4.0.0-py3-none-any.whl" },
-    { name = "foundry-temporal", marker = "extra == 'foundry'", url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal/v4.0.0/foundry_temporal-4.0.0-py3-none-any.whl" },
-    { name = "foundry-temporal-agents", url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal-agents/v0.4.0/foundry_temporal_agents-0.4.0-py3-none-any.whl" },
+    { name = "foundry-temporal", url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal/v4.0.1/foundry_temporal-4.0.1-py3-none-any.whl" },
+    { name = "foundry-temporal", marker = "extra == 'foundry'", url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal/v4.0.1/foundry_temporal-4.0.1-py3-none-any.whl" },
+    { name = "foundry-temporal-agents", url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal-agents/v0.4.1/foundry_temporal_agents-0.4.1-py3-none-any.whl" },
     { name = "httpx", specifier = ">=0.28.0" },
     { name = "multidict", specifier = ">=6.9.1" },
     { name = "pydantic", specifier = ">=2.10.0" },

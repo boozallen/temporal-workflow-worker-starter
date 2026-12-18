@@ -364,7 +364,7 @@ class TestTemplateIntegration:
         # match the section layout the docs site expects (docs-path: docs/foundry).
         doc_files = [
             "index.md",
-            "getting-started/getting-started.md",
+            "getting-started/setup.md",
             "guides/customization-guide.md",
             "operations/deployment.md",
         ]

@@ -829,7 +829,7 @@ Ready to replace the mock agent with a real LLM-powered [Strands Base Agent](htt
 Once the full stack is running, continue with:
 
 1. **[Customization Guide](customization-guide.md)** — Replace template workflows and activities with your business logic
-2. **[Getting Started (Worker)](../getting-started/getting-started.md)** — Deep dive into the worker template architecture
+2. **[Getting Started (Worker)](../getting-started/setup.md)** — Deep dive into the worker template architecture
 3. **API Endpoint Docs** — see the API starter's [API Endpoints Reference](https://github.com/boozallen/temporal-workflow-api-starter/blob/HEAD/docs/foundry/endpoints.md), also in the `docs/` directory of the API starter template you cloned in Step 1
 4. **[Deployment Guide](../operations/deployment.md)** — Production deployment patterns
 5. **[Temporal Documentation](https://docs.temporal.io/)** — Official Temporal concepts and guides

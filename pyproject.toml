@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "temporal_workflow_worker_starter"
-version = "1.0.0"
+version = "1.0.1"
 license = "Apache-2.0"
 license-files = ["LICENSE*", "NOTICE*"]
 description = "Template: Temporal workflow worker starter - customize for your project"
@@ -15,7 +15,7 @@ requires-python = ">=3.15,<3.16"
 dependencies = [
     "temporalio>=1.11.0",
     "foundry-temporal>=4.0.0,<5.0.0",
-    "foundry-agent-core>=1.4.0,<2.0.0",  # transitive dep of foundry-temporal; listed so uv can route it to the foundry index
+    "foundry-agent-core>=1.4.0,<2.0.0",  # transitive dep of foundry-temporal; listed so tool.uv.sources applies to it
     "pydantic>=2.10.0",
     "pydantic-settings>=2.6.0",
     "pyyaml>=6.0.2",
@@ -47,8 +47,8 @@ constraint-dependencies = [
 
 [tool.uv.sources]
 foundry-agent-core = {url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-agent-core/v1.4.0/foundry_agent_core-1.4.0-py3-none-any.whl"}
-foundry-temporal = {url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal/v4.0.0/foundry_temporal-4.0.0-py3-none-any.whl"}
-foundry-temporal-agents = {url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal-agents/v0.4.0/foundry_temporal_agents-0.4.0-py3-none-any.whl"}
+foundry-temporal = {url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal/v4.0.1/foundry_temporal-4.0.1-py3-none-any.whl"}
+foundry-temporal-agents = {url = "https://github.com/boozallen/temporal-packages/releases/download/foundry-temporal-agents/v0.4.1/foundry_temporal_agents-0.4.1-py3-none-any.whl"}
 
 [tool.setuptools.packages.find]
 where = ["."]
