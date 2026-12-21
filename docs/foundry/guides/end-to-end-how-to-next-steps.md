@@ -587,9 +587,9 @@ The real Strands Base Agent calls AWS Bedrock, which is slower than the mock age
 - If needed, increase timeouts in [`src/workflows.py`](../../../src/workflows.py) for your use case
 - Check Bedrock service health in the AWS Console
 
-### Private PyPI package errors
+### Package import errors
 
-If you see import errors for [`foundry-temporal`](https://github.com/boozallen/temporal-packages/blob/HEAD/docs/foundry/packages/foundry-temporal/index.md) or [`foundry-temporal-agents`](https://github.com/boozallen/temporal-packages/blob/HEAD/docs/foundry/packages/foundry-temporal-agents/index.md), these packages are hosted on a private index. Ensure your network can reach the index configured in [`pyproject.toml`](../../../pyproject.toml), or configure your own index.
+If you see import errors for [`foundry-temporal`](https://github.com/boozallen/temporal-packages/blob/HEAD/docs/foundry/packages/foundry-temporal/index.md) or [`foundry-temporal-agents`](https://github.com/boozallen/temporal-packages/blob/HEAD/docs/foundry/packages/foundry-temporal-agents/index.md), check that the build environment can reach github.com: the packages install from their public GitHub release wheels, which `[tool.uv.sources]` in [`pyproject.toml`](../../../pyproject.toml) names.
 
 ---
 
